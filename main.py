@@ -30,7 +30,7 @@ def main():
         # ---------- เมนู 1 (ตัวอย่าง เขียนให้ดูแล้ว) ----------
         if choice == '1':
             print("\n--- เพิ่มลูกน้องใหม่ ---")
-            name = input("ชื่อ: ")
+            name = str(input("ชื่อ: "))
             age = int(input("อายุ: "))
             power = int(input("ความโหด (1-10): "))
             money = float(input("เงินส่วย: "))
@@ -50,48 +50,60 @@ def main():
         # ---------- เมนู 3 (TODO) ----------
         elif choice == '3':
             print("\n--- ค้นหาประวัติ ---")
-            # TODO:
-            # 1) รับชื่อที่ต้องการค้นหาด้วย input()
-            # 2) เรียก search_member(ชื่อ) แล้วเก็บผลไว้ในตัวแปร
-            # 3) ถ้าผลไม่ใช่ None -> print ข้อมูล (ชื่อ, ตำแหน่ง, เงิน, อาวุธ)
-            #    ถ้าเป็น None    -> print "ไม่พบชื่อในระบบ"
-            print("!! เมนูนี้ยังไม่ถูกเชื่อม")
+            name = str(input("กรุณากรอกชื่อที่ต้องการค้นหา: "))
+            member = search_member(name)
+            if member is None:
+                print("ไม่พบรายชื่อลูกน้องคนนี้")
+            else:
+                print("ผลการค้นหา:")
+                for key, value in member.items():
+                    print(f"{key}: {value}")
 
         # ---------- เมนู 4 (TODO) ----------
         elif choice == '4':
             print("\n--- สั่งเก็บลูกน้อง ---")
-            # TODO:
-            # 1) รับชื่อคนที่ต้องการลบด้วย input()
-            # 2) เรียก remove_member(ชื่อ) แล้วเก็บผลไว้ (ได้ True หรือ False)
-            # 3) True  -> print สั่งเก็บเรียบร้อย
-            #    False -> print "ไม่พบชื่อในระบบ"
-            print("!! เมนูนี้ยังไม่ถูกเชื่อม")
+            name = str(input("กรอกชื่อเพื่อเก็บลูกน้อง: "))
+            removed = remove_member(name)
+            if removed:
+                print("สั่งเก็บเรียบร้อย")
+            else:
+                print("ไม่พบชื่อในระบบ")
 
         # ---------- เมนู 5 (TODO) ----------
         elif choice == '5':
             print("\n=== คลังอาวุธ ===")
-            # TODO:
-            # 1) เรียก show_catalog() แสดงรายการอาวุธ
-            # 2) รับรหัสอาวุธ แล้วหาอาวุธด้วย weapons_catalog.get(รหัส)
-            #    (.get(key) เหมือน dict[key] แต่ถ้าไม่มี key นี้จะได้ None แทนที่จะ error)
-            #    ถ้าได้ None -> print "ไม่มีสินค้านี้ในระบบ" (จบเมนูนี้เลย)
-            # 3) รับชื่อลูกน้อง แล้วหาคนด้วย search_member(ชื่อ)
-            #    ถ้าได้ None -> print "ไม่พบรายชื่อลูกน้องคนนี้" (จบเมนูนี้เลย)
-            # 4) เรียก equip_item(คน, อาวุธ) แล้วเก็บผลไว้ (ได้ dict)
-            #    print ผล["message"]
-            #    และถ้าผล["status"] เป็น True -> print ค่าพลังใหม่ของคนนั้น
-            print("!! เมนูนี้ยังไม่ถูกเชื่อม")
+            show_catalog()
+            item_code = int(input("กรุณากรอกรหัสอาวุธ: "))
+            item = weapons_catalog.get(item_code)
+            if item is None:
+                print("ไม่มีสินค้านี้ในระบบ")
+            else:
+                name = str(input("กรุณากรอกชื่อลูกน้องที่จะสวมอาวุธ: "))
+                member = search_member(name)
+                if member is None:
+                    print("ไม่พบรายชื่อลูกน้องคนนี้")
+                else:
+                    result = equip_item(member, item)
+                    print(result.get("message", ""))
+                    if result.get("status"):
+                        print(f"ค่าพลังใหม่ของ {member['name']} คือ {member.get('power', '-')}")
 
         # ---------- เมนู 6 (TODO ของหัวหน้า — OPTIONAL) ----------
         elif choice == '6':
             print("\n--- ส่งไปทำภารกิจ ---")
-            # TODO:
-            # 1) รับชื่อลูกน้อง แล้วหาคนด้วย search_member(ชื่อ)
-            #    ถ้าได้ None -> print "ไม่พบรายชื่อลูกน้องคนนี้ในระบบ" (จบเมนูนี้เลย)
-            # 2) เรียก send_mission(คน) แล้วเก็บผลไว้ (ได้ dict)
-            # 3) ถ้าผล["status"] เป็น True -> print ภารกิจสำเร็จ + เงินรางวัล + ยอดเงินปัจจุบัน
-            #    ถ้าเป็น False -> เรียก remove_member(คน["name"]) แล้ว print ภารกิจล้มเหลว ถูกลบออกจากแฟมิลี่
-            print("!! เมนูนี้ยังไม่ถูกเชื่อม")
+            name = str(input("กรุณากรอกชื่อลูกน้อง: "))
+            member = search_member(name)
+            if member is None:
+                print("ไม่พบรายชื่อลูกน้องคนนี้ในระบบ")
+            else:
+                result = send_mission(member)
+                if result.get("status"):
+                    reward = result.get("reward", 0)
+                    current_money = member.get("money", 0)
+                    print(f"ภารกิจสำเร็จ ได้รับเงินรางวัล {reward} บาท ยอดเงินปัจจุบัน {current_money} บาท")
+                else:
+                    remove_member(member["name"])
+                    print("ภารกิจล้มเหลว ถูกลบออกจากแฟมิลี่")
 
         elif choice == '7':
             print("ปิดระบบ...")
@@ -99,5 +111,5 @@ def main():
         else:
             print("คำสั่งไม่ถูกต้อง")
 
-if __name__ == "__main__":
-    main()
+# if __name__ == "__main__":
+#     main()
