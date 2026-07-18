@@ -5,8 +5,8 @@
 from data import family_members
 
 def show_members():
-    while True:
-        
+    for person in family_members:
+        print(f"ชื่อ: {person['name']} , ตำแหน่ง: {person['role']} , ความโหด: {person['power']} , อาวุธ: {person['equipment']}")
 #   - print ข้อมูลลูกน้องทุกคนใน family_members บรรทัดละคน (ชื่อ, ตำแหน่ง, ความโหด, อาวุธ)
 
 
