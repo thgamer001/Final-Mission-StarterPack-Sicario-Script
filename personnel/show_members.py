@@ -1,13 +1,14 @@
 # =====================================================
-#  personnel/show_members.py — คนรับผิดชอบ: ______________________
+#  personnel/show_members.py — คนรับผิดชอบ: SHIN
 #  หน้าที่: แสดงรายชื่อลูกน้องทั้งหมดในแฟมิลี่
 # =====================================================
 from data import family_members
 
 def show_members():
+    while True:
+        
 #   - print ข้อมูลลูกน้องทุกคนใน family_members บรรทัดละคน (ชื่อ, ตำแหน่ง, ความโหด, อาวุธ)
-    # TODO: เขียนโค้ดตรงนี้
-    pass
+
 
 
 # ทดสอบเฉพาะไฟล์ตัวเอง: พิมพ์  python -m personnel.show_members
