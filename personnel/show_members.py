@@ -10,7 +10,6 @@ def show_members():
 #   - print ข้อมูลลูกน้องทุกคนใน family_members บรรทัดละคน (ชื่อ, ตำแหน่ง, ความโหด, อาวุธ)
 
 
-
 # ทดสอบเฉพาะไฟล์ตัวเอง: พิมพ์  python -m personnel.show_members
-if __name__ == "__main__":
-    show_members()   # ต้องเห็น Tony กับ Luigi คนละบรรทัด
+# if __name__ == "__main__":
+#     show_members()   # ต้องเห็น Tony กับ Luigi คนละบรรทัด
