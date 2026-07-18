@@ -111,5 +111,5 @@ def main():
         else:
             print("คำสั่งไม่ถูกต้อง")
 
-if __name__ == "__main__":
-    main()
+# if __name__ == "__main__":
+#     main()
